@@ -1,4 +1,4 @@
-# PushT
+# PushTAI
 
 Diffusion Policy on Push-T, extended with a hybrid world model: Diffusion Policy proposes 16 candidate plans, a world model (linear SSM for the robot + MLP for the T-block) imagines each one, and the robot executes the plan that brings the T-block closest to the goal. On the 50 Push-T test episodes this raises the success rate of the same trained policy from 34% to 74%.
 
