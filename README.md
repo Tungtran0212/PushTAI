@@ -8,7 +8,7 @@ Diffusion Policy on Push-T with a hybrid world model. Diffusion Policy proposes 
 | Diffusion Policy, one sample (DDIM 16) | 0.879 | 34% |
 | **DP proposes 16 plans + world model selects (DDIM 16)** | **0.944** | **74%** |
 
-Method, all numbers and caveats: [`world_model/README.md`](world_model/README.md). Full write-up: [`report/bao_cao.pdf`](report/bao_cao.pdf).
+Method, all numbers and caveats: [`world_model/README.md`](world_model/README.md). Full write-up: [`report/bao_cao_equations.docx`](report/bao_cao_equations.docx).
 
 ## Contents
 
@@ -20,7 +20,7 @@ Method, all numbers and caveats: [`world_model/README.md`](world_model/README.md
 | [`world_model/demo_compare.py`](world_model/demo_compare.py) | Side-by-side videos of both methods from the same initial state |
 | [`world_model/README.md`](world_model/README.md) | Method, parameters, results, SSM derivation |
 | [`results/`](results/) | Logs of the runs reported in the README and the report |
-| [`report/`](report/) | The report (PDF, Word) and the scripts that convert its equations |
+| [`report/`](report/) | The report (Word) and the scripts that convert its equations |
 
 This repository holds only the new code. It runs inside the original [Diffusion Policy](https://github.com/real-stanford/diffusion_policy) code base, which provides the Push-T environment, the policy and its training script.
 
