@@ -51,7 +51,7 @@ No learning happens during control: Diffusion Policy and the MLP only run forwar
 
 ## 3. How to run
 
-All commands run from the repo root in the `robodiff` environment (Python 3.9, PyTorch 1.12.1). On Colab, the notebook builds that environment with micromamba; sections 1–5a must run first.
+This folder runs inside a clone of [real-stanford/diffusion_policy](https://github.com/real-stanford/diffusion_policy): copy `world_model/` into the root of that clone, then run the commands below from that root, in its `robodiff` environment (Python 3.9, PyTorch 1.12.1). On Colab, the notebook does all of this: cell 2 clones both repositories and copies the folder, cell 3 builds the environment with micromamba.
 
 ```bash
 # 1) train the world model (a few minutes on a GPU, no Diffusion Policy needed)
@@ -96,7 +96,7 @@ A circular robot (radius 15 px) pushes a T-shaped block on a 512 × 512 px table
 - **State** (5 numbers): robot x, y; block x, y, angle.
 - **Action** (2 numbers): the **target position** of the robot, not a velocity.
 
-Physics of the env ([`pusht_env.py`](../diffusion_policy/env/pusht/pusht_env.py)):
+Physics of the env ([`pusht_env.py`](https://github.com/real-stanford/diffusion_policy/blob/main/diffusion_policy/env/pusht/pusht_env.py)):
 
 | Property | Value and consequence |
 |---|---|
