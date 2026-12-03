@@ -44,7 +44,7 @@ import pusht_world_model as wm  # noqa: E402
 from diffusion_policy.env.pusht.pusht_keypoints_env import PushTKeypointsEnv  # noqa: E402
 
 METHODS = ('dp', 'dp+wm')
-METHOD_LABELS = {'dp': 'Diffusion Policy (original)', 'dp+wm': 'DP proposes + world model selects'}
+METHOD_LABELS = {'dp': 'Diffusion Policy (original)', 'dp+wm': 'DP + world model selects'}
 METHOD_COLORS = {'dp': 'tab:gray', 'dp+wm': 'tab:blue'}
 
 GOAL = (256.0, 256.0, math.pi / 4)  # goal_pose of the env

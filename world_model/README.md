@@ -247,13 +247,32 @@ The robot error stays below 0.0001 px at every horizon. After 3.2 s of imaginati
 - The current `dp_wm.py` runs the baseline with the original DDPM 100 sampler by default. Pass `--dp_sampler ddim --dp_steps 16` to reproduce the like-for-like comparison.
 - "World model error" = distance between the T pose the world model predicted and the real one, after each executed plan.
 
+**Run of the current script (Dec 2 2026, [`../results/dp_wm/`](../results/dp_wm/)):**
+
+| Method | Sampler | Mean score | Success | Steps to success (mean) | World model error | Time |
+|---|---|---|---|---|---|---|
+| Diffusion Policy, original | DDPM 100 | 0.824 | 48% (24/50) | 177 | – | 188 s |
+| DP + world model | DDIM 16 × 16 plans | 0.937 | 78% (39/50) | 147 | 1.33 px | 253 s |
+
+This run used a world model whose training was stopped at epoch 75 (one-step block error 0.30 px instead of 0.150 px), not the 300-epoch model of 5.3; details in [`../results/README.md`](../results/README.md). The original sampler scored 0.824 here against 0.894 during training: the same checkpoint varies by about ±0.06 between evaluations.
+
 ### 5.5 Example episodes (`demo_compare.py`)
+
+Earlier run (the like-for-like DDIM comparison above):
 
 | Initial state | Diffusion Policy (original, DDPM 100) | DP + world model |
 |---|---|---|
 | Seed 100003 | 1.00, success at step 128 | 1.00, success at step 64 |
 | Seed 100004 | 1.00, stays at the 95% threshold (no success step recorded) | 1.00, success at step 122 |
 | Seed 100005 | 0.28 | 1.00, success at step 95 |
+
+Run of Dec 2 2026, videos in [`../results/demo/`](../results/demo/) (same epoch-75 world model as above):
+
+| Initial state | Diffusion Policy (original, DDPM 100) | DP + world model |
+|---|---|---|
+| Seed 100003 | 1.00, success at step 128 | 1.00, success at step 114 |
+| Seed 100004 | 1.00, no success step recorded | 1.00, success at step 125 |
+| Seed 100005 | 0.28 | 0.99 |
 
 Single seeds vary between runs, because both the policy and the selection draw random samples.
 

@@ -8,6 +8,8 @@ Diffusion Policy on Push-T with a hybrid world model. Diffusion Policy proposes 
 | Diffusion Policy, one sample (DDIM 16) | 0.879 | 34% |
 | **DP proposes 16 plans + world model selects (DDIM 16)** | **0.944** | **74%** |
 
+A later run of the current code ([`results/`](results/README.md), Dec 2 2026) gives 0.824 / 48% for the original Diffusion Policy and 0.937 / 78% with the world model; that run used a world model stopped at epoch 75 (see the caveat there).
+
 Method, all numbers and caveats: [`world_model/README.md`](world_model/README.md). Full write-up: [`report/bao_cao_equations.docx`](report/bao_cao_equations.docx).
 
 ## Contents
@@ -59,10 +61,7 @@ python world_model/demo_compare.py --dp_ckpt <diffusion_policy.ckpt> --wm_dir da
 
 ## Results files
 
-| File | Content |
-|---|---|
-| [`results/dp_train_logs.json.txt`](results/dp_train_logs.json.txt) | Training log of the Diffusion Policy run (losses, test scores every 50 epochs) |
-| [`results/world_model_summary.json`](results/world_model_summary.json) | World model run: SSM check and validation errors. Produced by an earlier version of `pusht_world_model.py` that also trained an MLP-only baseline, which the current code no longer includes |
+[`results/`](results/README.md) holds the outputs of the Colab runs: the Diffusion Policy training log, the trained world model (`model.pt`, 0.8 MB, usable directly with `--wm_dir results/world_model`), the comparison of section 9 and the demo videos of section 10. Its README lists every file and the numbers of each run.
 
 ## Credits
 
